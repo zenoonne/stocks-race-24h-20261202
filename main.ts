@@ -3,7 +3,7 @@
 //
 // Four assets (NVDAX, QQQX, SPYX, TSLAX), long only, and the job is the same on each: buy when its
 // own price is stretched below its own recent average and sell as it comes back. The average is a
-// plain SMA of the last four hours of 1-minute closes (240 bars); an entry needs the close 80 bps
+// plain SMA of the last four hours of 1-minute closes (240 bars); an entry needs the close 90 bps
 // under it AND the last minute up (a bounce, not a falling knife), and the exit is the close coming
 // back to 40 bps over the same average. A full round trip costs roughly 0.10% fee + 0.05% slippage
 // each way plus a little constant-product pool impact, so the entry band is wide enough that a dip
@@ -27,7 +27,7 @@ const SYMBOLS = ['NVDAX', 'QQQX', 'SPYX', 'TSLAX'] as const;
 /** Bars in each asset's SMA: four hours of 1-minute closes. */
 const SMA_SPAN = 240;
 /** Buy when the close is this far (bps) below the asset's SMA. */
-const DIP_BPS = 80;
+const DIP_BPS = 90;
 /** Sell when the close is this far (bps) above the asset's SMA. */
 const TAKE_BPS = 40;
 /** Flatten if a position sits this far (bps) under its cost. */
